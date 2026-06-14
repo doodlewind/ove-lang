@@ -1,23 +1,48 @@
 {
   "name": "ove-lang",
-  "description": "哦语言",
-  "version": "0.3.0",
-  "author": "doodlewind",
+  "version": "2.0.0",
+  "description": "哦语言 — 一门面向真正粉丝的、能自举的现代膜法 Lisp",
+  "type": "module",
   "license": "MIT",
-  "bin": "src/main.js",
+  "author": "doodlewind",
   "repository": "https://github.com/doodlewind/ove-lang",
-  "keywords": [],
+  "keywords": [
+    "lisp",
+    "scheme",
+    "language",
+    "compiler",
+    "self-hosting",
+    "ove",
+    "哦语言"
+  ],
+  "bin": {
+    "ove": "./bin/ove.js"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "webpack --watch",
-    "prod": "webpack -p"
+    "ove": "node --experimental-transform-types --disable-warning=ExperimentalWarning bin/ove.js",
+    "repl": "node --experimental-transform-types --disable-warning=ExperimentalWarning bin/ove.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bootstrap": "node --experimental-transform-types --disable-warning=ExperimentalWarning selfhost/bootstrap.ts",
+    "examples": "node --experimental-transform-types --disable-warning=ExperimentalWarning bin/run-examples.ts",
+    "play": "vite playground",
+    "play:build": "vite build playground",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs"
   },
   "devDependencies": {
-    "assert": "^1.4.1",
-    "babel-core": "^6.18.2",
-    "babel-loader": "^6.2.7",
-    "babel-plugin-transform-es2015-object-super": "^6.8.0",
-    "babel-preset-es2015": "^6.18.0",
-    "webpack": "^1.13.3"
-  },
-  "main": "src/main.js"
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/view": "^6.26.0",
+    "@types/node": "^22.19.21",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0",
+    "vitepress": "^1.3.0",
+    "vitest": "^2.1.0"
+  }
 }

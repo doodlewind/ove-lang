@@ -1,2 +1,8 @@
 node_modules/
-dist
+dist/
+.DS_Store
+*.log
+selfhost/.stage/
+playground/dist/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
