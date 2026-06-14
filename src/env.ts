@@ -1,6 +1,6 @@
 // 词法环境：带父链的作用域。闭包捕获定义处的 env，查找沿父链上溯。
 
-import { OveError, type Val } from './data.ts'
+import { MoError, type Val } from './data.ts'
 
 export class Env {
   private vars = new Map<string, Val>()
@@ -22,7 +22,7 @@ export class Env {
       if (v !== undefined || e.vars.has(name)) return v as Val
       e = e.parent
     }
-    throw new OveError(`找不到名字：${name}`)
+    throw new MoError(`找不到名字：${name}`)
   }
 
   /** 在当前作用域定义（钦点）。 */
@@ -40,7 +40,7 @@ export class Env {
       }
       e = e.parent
     }
-    throw new OveError(`改口失败，名字未定义：${name}`)
+    throw new MoError(`改口失败，名字未定义：${name}`)
   }
 
   child(): Env {

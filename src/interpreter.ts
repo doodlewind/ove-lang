@@ -1,7 +1,7 @@
 // 解释器：把环境、prims、prelude、求值循环串起来。
 // 本类不依赖文件系统，浏览器可直接用；接见(import) 与 prelude 源由外部注入。
 
-import { NIL, OveError, type Val } from './data.ts'
+import { NIL, MoError, type Val } from './data.ts'
 import { Env } from './env.ts'
 import { type Host, evaluate } from './eval.ts'
 import { readAll } from './reader.ts'
@@ -12,7 +12,7 @@ export interface InterpreterOptions {
   print?: (s: string) => void
   /** 接见(import) 一个路径时如何取得它的值；默认报“不支持” */
   loadFile?: (path: string) => Val
-  /** prelude 源码（哦语言写的标准库）；不传则不装 */
+  /** prelude 源码（膜语言写的标准库）；不传则不装 */
   prelude?: string
 }
 
@@ -26,7 +26,7 @@ export class Interpreter implements Host {
     this.loader =
       opts.loadFile ??
       (() => {
-        throw new OveError('此环境不支持“接见”（没有提供模块加载器）')
+        throw new MoError('此环境不支持“接见”（没有提供模块加载器）')
       })
     installStdlib(this.global, this)
     if (opts.prelude) this.run(opts.prelude)

@@ -14,13 +14,13 @@ describe('阅读器与字面量', () => {
   it('数字 / 字符串 / 布尔 / 空', () => {
     expect(run('42')).toBe('42')
     expect(run('-3.14')).toBe('-3.14')
-    expect(run('"哦"')).toBe('"哦"')
+    expect(run('"蛤"')).toBe('"蛤"')
     expect(run('真')).toBe('真')
     expect(run('假')).toBe('假')
     expect(run('空')).toBe('空')
   })
-  it('哦 = 右括号，连写多个', () => {
-    expect(run('(+ 1 (* 2 3 哦哦')).toBe('7')
+  it('蛤 = 右括号，连写多个', () => {
+    expect(run('(+ 1 (* 2 3 蛤蛤')).toBe('7')
   })
   it('全角括号与逗号空白', () => {
     expect(run('（+ 1, 2, 3）')).toBe('6')

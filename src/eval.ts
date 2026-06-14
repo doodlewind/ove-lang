@@ -1,4 +1,4 @@
-// 求值器：哦语言的心脏。
+// 求值器：膜语言的心脏。
 // 特性：词法闭包、宏（膜法）、模式匹配、quasiquote、短路逻辑、错误处理，
 // 以及尾调用优化（TCO）—— 用 while(真) 蹦床循环改写尾位置，深递归/续命循环不爆栈。
 
@@ -8,7 +8,7 @@ import {
   Keyword,
   Macro,
   NIL,
-  OveError,
+  MoError,
   Pair,
   Prim,
   Sym,
@@ -33,12 +33,12 @@ export interface Host {
 // ——— 小工具 ———
 
 function asPair(v: Val, msg: string): Pair {
-  if (!(v instanceof Pair)) throw new OveError(msg)
+  if (!(v instanceof Pair)) throw new MoError(msg)
   return v
 }
 
 function sym(v: Val): string {
-  if (!(v instanceof Sym)) throw new OveError(`需要一个符号，却拿到 ${write(v)}`)
+  if (!(v instanceof Sym)) throw new MoError(`需要一个符号，却拿到 ${write(v)}`)
   return v.name
 }
 
@@ -71,9 +71,9 @@ function makeClosure(spec: Val, body: Val[], env: Env, name = '匿名'): Closure
 function bindArgs(c: Closure, args: Val[]): Env {
   const env = c.env.child()
   if (c.rest === null && args.length !== c.params.length)
-    throw new OveError(`${c.name} 需要 ${c.params.length} 个参数，却给了 ${args.length} 个`)
+    throw new MoError(`${c.name} 需要 ${c.params.length} 个参数，却给了 ${args.length} 个`)
   if (c.rest !== null && args.length < c.params.length)
-    throw new OveError(`${c.name} 至少需要 ${c.params.length} 个参数，却给了 ${args.length} 个`)
+    throw new MoError(`${c.name} 至少需要 ${c.params.length} 个参数，却给了 ${args.length} 个`)
   for (let i = 0; i < c.params.length; i++) env.define(c.params[i], args[i])
   if (c.rest !== null) env.define(c.rest, listFrom(args.slice(c.params.length)))
   return env
@@ -86,7 +86,7 @@ export function apply(fn: Val, args: Val[], host: Host): Val {
     const env = bindArgs(fn, args)
     return evalBody(fn.body, env, host)
   }
-  throw new OveError(`${write(fn)} 不是可以调用的东西`)
+  throw new MoError(`${write(fn)} 不是可以调用的东西`)
 }
 
 // 顺序求值一个 body，返回最后一个的值（非尾位置版本）
@@ -373,7 +373,7 @@ export function evaluate(x0: Val, env0: Env, host: Host): Val {
             clause = clause.cdr
           }
           if (clause instanceof Pair) continue
-          throw new OveError(`对号入座：没有模式接得住 ${write(subject)}`)
+          throw new MoError(`对号入座：没有模式接得住 ${write(subject)}`)
         }
 
         case SF.DEFMACRO: {
@@ -401,7 +401,7 @@ export function evaluate(x0: Val, env0: Env, host: Host): Val {
             return evalBody(bodyForms, env, host)
           } catch (e) {
             if (!handler) throw e
-            const payload = e instanceof OveError ? e.payload : NIL
+            const payload = e instanceof MoError ? e.payload : NIL
             const errVal: Val =
               payload !== NIL ? payload : e instanceof Error ? e.message : String(e)
             const child = env.child()
@@ -413,7 +413,7 @@ export function evaluate(x0: Val, env0: Env, host: Host): Val {
         case SF.IMPORT: {
           const a = asPair(argsForm, '接见 缺少模块路径')
           const path = evaluate(a.car, env, host)
-          if (typeof path !== 'string') throw new OveError('接见 需要一个字符串路径')
+          if (typeof path !== 'string') throw new MoError('接见 需要一个字符串路径')
           return host.loadFile(path)
         }
 
@@ -450,7 +450,7 @@ export function evaluate(x0: Val, env0: Env, host: Host): Val {
       x = body[body.length - 1]
       continue
     }
-    throw new OveError(`${write(fn)} 不是可以调用的东西`)
+    throw new MoError(`${write(fn)} 不是可以调用的东西`)
   }
 }
 

@@ -1,6 +1,6 @@
 # 标准库速查
 
-> 底层 prims 在 `src/stdlib.ts`，更有调性的高阶部分在 `src/prelude.ove`——那是「语言能描述自己」的第一口：用哦语言自己写出的标准库。
+> 底层 prims 在 `src/stdlib.ts`，更有调性的高阶部分在 `src/prelude.mo`——那是「语言能描述自己」的第一口：用膜语言自己写出的标准库。
 
 ## 算术
 
@@ -77,9 +77,9 @@
 
 `符名 造符 起名`(gensym) `帽名 戴帽子`。详见[膜法](./macros#卫生与-gensym-起名)里的 `起名` 用法。
 
-## 高阶（prelude.ove）
+## 高阶（prelude.mo）
 
-这些是 prelude 用哦语言自己写出来的，全部栈安全：
+这些是 prelude 用膜语言自己写出来的，全部栈安全：
 
 `一视同仁`(map) `审查`(filter) `统一思想`(foldl) `从右统一`(foldr) `谈笑风生`(compose) `走一遍`(for-each) `排座次`(sort) `求和 求积 最大 最小 从一到`(range)。
 
@@ -119,7 +119,7 @@
 (我跟你讲 (= (+ 1 1) 2))   ; 断言成立则静默通过
 ```
 
-## 宏（prelude.ove）
+## 宏（prelude.mo）
 
 `当`(when) `除非`(unless) `让`(let 别名)。用法见[模式匹配与膜法](./macros)。
 

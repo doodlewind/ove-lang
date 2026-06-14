@@ -1,4 +1,4 @@
-// Node 适配层：从文件系统读 prelude，并让“接见(import)”能加载 .ove 文件。
+// Node 适配层：从文件系统读 prelude，并让“接见(import)”能加载 .mo 文件。
 
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -9,7 +9,7 @@ import { Interpreter, type InterpreterOptions } from './interpreter.ts'
 const HERE = dirname(fileURLToPath(import.meta.url))
 
 export function preludeSource(): string {
-  return readFileSync(resolve(HERE, 'prelude.ove'), 'utf-8')
+  return readFileSync(resolve(HERE, 'prelude.mo'), 'utf-8')
 }
 
 /** 造一个装好 prelude、支持文件接见的解释器。 */

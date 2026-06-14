@@ -24,7 +24,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: 构建网页演练场（哦）
+      - name: 构建网页演练场（蛤）
         run: npx vite build playground
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

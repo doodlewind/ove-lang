@@ -1,4 +1,4 @@
-// 哦语言公共入口。
+// 膜语言公共入口。
 export * from './data.ts'
 export { Env } from './env.ts'
 export { readAll, readOne, ReadError } from './reader.ts'
