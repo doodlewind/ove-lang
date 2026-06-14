@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: 哦语言 ove-lang
+  name: 膜语言 mo-lang
   text: 膜法 Lisp
   tagline: 闷声写大码。一门面向真正粉丝的、能自举的现代膜法 Lisp。
   actions:
@@ -14,7 +14,7 @@ hero:
       link: /guide/special-forms
     - theme: alt
       text: GitHub
-      link: https://github.com/doodlewind/ove-lang
+      link: https://github.com/doodlewind/mo-lang
 
 features:
   - icon: 🔁
@@ -22,13 +22,13 @@ features:
     details: 代码即膜，数据即膜。你写下的 S-表达式既是程序也是数据——`闷声` 把它当膜端起来，`传授膜法` 把它变形重塑。
   - icon: 🥚
     title: 自举
-    details: 用哦语言自己写成的 ove → JS 编译器，能逐字节地编译它自己。stage1 === stage2 的不动点，是玩具长成工具的成人礼。
+    details: 用膜语言自己写成的 膜语言 → JS 编译器，能逐字节地编译它自己。stage1 === stage2 的不动点，是玩具长成工具的成人礼。
   - icon: 🦘
     title: 尾调用
     details: 蹦床循环把尾位置改写成迭代，深递归与 `续命` 循环都不爆栈。「栈不溢出则万世不竭」，2.0 真把它修好了。
   - icon: 🐸
     title: 膜法关键字
-    details: 关键字取自膜蛤梗，自成主题。`钦点` 是 define，`奉告` 是 lambda，`资辞吗` 是 if，那个孤零零的右括号念作「哦」。
+    details: 关键字取自膜蛤梗，自成主题。`钦点` 是 define，`奉告` 是 lambda，`资辞吗` 是 if，那个孤零零的右括号念作「蛤」。
 ---
 
 ## 尝一口

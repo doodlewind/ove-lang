@@ -1,4 +1,4 @@
-// 原生函数库（底层 prims）。更上层、更有调性的高阶函数在 prelude.ove 里用哦语言自己写。
+// 原生函数库（底层 prims）。更上层、更有调性的高阶函数在 prelude.mo 里用膜语言自己写。
 // 命名：膜法主题名 + 简明别名（别名给自举编译器这种高频代码用，少打错字）。
 
 import {
@@ -6,7 +6,7 @@ import {
   Dict,
   Keyword,
   NIL,
-  OveError,
+  MoError,
   Pair,
   Prim,
   Sym,
@@ -26,11 +26,11 @@ import { display, write } from './printer.ts'
 let gensymCounter = 0
 
 function num(v: Val, who: string): number {
-  if (typeof v !== 'number') throw new OveError(`${who} 需要数字，却拿到 ${write(v)}`)
+  if (typeof v !== 'number') throw new MoError(`${who} 需要数字，却拿到 ${write(v)}`)
   return v
 }
 function str(v: Val, who: string): string {
-  if (typeof v !== 'string') throw new OveError(`${who} 需要字符串，却拿到 ${write(v)}`)
+  if (typeof v !== 'string') throw new MoError(`${who} 需要字符串，却拿到 ${write(v)}`)
   return v
 }
 
@@ -107,11 +107,11 @@ export function installStdlib(env: Env, host: Host): void {
   // —— 列表（搭班子 / 一把手 / 下面的） ——
   def(['搭班子', '续', 'cons'], (a) => cons(a[0], a[1]))
   def(['一把手', '头', 'car'], (a) => {
-    if (!(a[0] instanceof Pair)) throw new OveError(`一把手：${write(a[0])} 不是班子`)
+    if (!(a[0] instanceof Pair)) throw new MoError(`一把手：${write(a[0])} 不是班子`)
     return a[0].car
   })
   def(['下面的', '尾', 'cdr'], (a) => {
-    if (!(a[0] instanceof Pair)) throw new OveError(`下面的：${write(a[0])} 不是班子`)
+    if (!(a[0] instanceof Pair)) throw new MoError(`下面的：${write(a[0])} 不是班子`)
     return a[0].cdr
   })
   def(['列', 'list'], (a) => listFrom(a))
@@ -136,24 +136,24 @@ export function installStdlib(env: Env, host: Host): void {
     // (查 列表 下标) 取第 n 项
     const i = num(a[1], '查')
     const arr = a[0] instanceof Vec ? a[0].items : listToArray(a[0])
-    if (i < 0 || i >= arr.length) throw new OveError(`查：下标 ${i} 越界`)
+    if (i < 0 || i >= arr.length) throw new MoError(`查：下标 ${i} 越界`)
     return arr[i]
   })
 
   // —— 队伍（向量） ——
   def('队伍', (a) => new Vec([...a]))
   def(['队伍取', '取'], (a) => {
-    if (!(a[0] instanceof Vec)) throw new OveError('队伍取 需要一个队伍')
+    if (!(a[0] instanceof Vec)) throw new MoError('队伍取 需要一个队伍')
     return a[0].items[num(a[1], '队伍取')]
   })
   def('队伍改', (a) => {
-    if (!(a[0] instanceof Vec)) throw new OveError('队伍改 需要一个队伍')
+    if (!(a[0] instanceof Vec)) throw new MoError('队伍改 需要一个队伍')
     const items = [...a[0].items]
     items[num(a[1], '队伍改')] = a[2]
     return new Vec(items)
   })
   def('队伍加', (a) => {
-    if (!(a[0] instanceof Vec)) throw new OveError('队伍加 需要一个队伍')
+    if (!(a[0] instanceof Vec)) throw new MoError('队伍加 需要一个队伍')
     return new Vec([...a[0].items, a[1]])
   })
   def('成队伍', (a) => new Vec(listToArray(a[0]))) // 列表→队伍
@@ -169,12 +169,12 @@ export function installStdlib(env: Env, host: Host): void {
     return d
   })
   def(['查花名册', '问'], (a) => {
-    if (!(a[0] instanceof Dict)) throw new OveError('查花名册 需要花名册')
+    if (!(a[0] instanceof Dict)) throw new MoError('查花名册 需要花名册')
     const v = a[0].map.get(dictKey(a[1]))
     return v === undefined ? (a.length > 2 ? a[2] : NIL) : v
   })
   def(['花名册存', '记上'], (a) => {
-    if (!(a[0] instanceof Dict)) throw new OveError('花名册存 需要花名册')
+    if (!(a[0] instanceof Dict)) throw new MoError('花名册存 需要花名册')
     const d = new Dict(new Map(a[0].map))
     d.map.set(dictKey(a[1]), a[2])
     return d
@@ -200,18 +200,18 @@ export function installStdlib(env: Env, host: Host): void {
 
   // —— 符号 ——
   def('符名', (a) => {
-    if (!(a[0] instanceof Sym)) throw new OveError('符名 需要一个符号')
+    if (!(a[0] instanceof Sym)) throw new MoError('符名 需要一个符号')
     return a[0].name
   })
   def('造符', (a) => Sym.of(str(a[0], '造符')))
   def(['起名', '造生'], (a) => Sym.of((typeof a[0] === 'string' ? a[0] : 'G') + '_' + gensymCounter++))
   def('帽名', (a) => {
-    if (!(a[0] instanceof Keyword)) throw new OveError('帽名 需要一个戴帽子的关键字')
+    if (!(a[0] instanceof Keyword)) throw new MoError('帽名 需要一个戴帽子的关键字')
     return a[0].name
   })
   def('戴帽子', (a) => Keyword.of(str(a[0], '戴帽子')))
 
-  // —— 高阶：一声令下（apply）。map/filter/reduce 在 prelude.ove 里写。 ——
+  // —— 高阶：一声令下（apply）。map/filter/reduce 在 prelude.mo 里写。 ——
   def(['一声令下', 'apply'], (a) => {
     const fn = a[0]
     const last = a[a.length - 1]
@@ -230,12 +230,12 @@ export function installStdlib(env: Env, host: Host): void {
     return NIL
   })
   def('我跟你讲', (a) => {
-    if (!truthy(a[0])) throw new OveError('我跟你讲，这个必须成立：' + (a[1] ? display(a[1]) : write(a[0])))
+    if (!truthy(a[0])) throw new MoError('我跟你讲，这个必须成立：' + (a[1] ? display(a[1]) : write(a[0])))
     return true
   })
   def(['拿衣服', '翻车'], (a) => {
     const v = a[0] ?? NIL
-    throw new OveError(typeof v === 'string' ? v : display(v), v)
+    throw new MoError(typeof v === 'string' ? v : display(v), v)
   })
 
   // —— 杂项 ——

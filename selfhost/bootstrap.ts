@@ -7,7 +7,7 @@ import { createInterpreter } from '../src/node.ts'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const R = readFileSync(resolve(HERE, 'runtime.js'), 'utf-8')
-const C = readFileSync(resolve(HERE, 'compiler.ove'), 'utf-8')
+const C = readFileSync(resolve(HERE, 'compiler.mo'), 'utf-8')
 const stageDir = resolve(HERE, '.stage')
 mkdirSync(stageDir, { recursive: true })
 
@@ -22,7 +22,7 @@ function firstDiff(a: string, b: string): string {
   return `长度不同：stage1=${a.length}，stage2=${b.length}`
 }
 
-console.log('—— 哦语言自举 ——')
+console.log('—— 膜语言自举 ——')
 
 // stage0：宿主解释器运行编译器，让它编译自己
 const interp = createInterpreter()
@@ -44,7 +44,7 @@ const stage3: string = mod2.compile(R, C)
 
 if (stage1 === stage2 && stage2 === stage3) {
   console.log('\n✓ 自举不动点达成：stage1 === stage2 === stage3')
-  console.log('苟利编译生死以，岂因祸福避趋之——自举成功，哦语言已能闷声编译它自己。')
+  console.log('苟利编译生死以，岂因祸福避趋之——自举成功，膜语言已能闷声编译它自己。')
 } else {
   console.error('\n✗ 未达成不动点')
   if (stage1 !== stage2) console.error('stage1 ≠ stage2：\n' + firstDiff(stage1, stage2))

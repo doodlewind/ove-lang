@@ -9,7 +9,7 @@ import {
 } from '@codemirror/view'
 
 import { Interpreter, write, readAll, NIL } from '../../src/index.ts'
-import preludeSrc from '../../src/prelude.ove?raw'
+import preludeSrc from '../../src/prelude.mo?raw'
 import { PRESETS } from './presets.ts'
 import './style.css'
 
@@ -19,15 +19,15 @@ import './style.css'
 const app = document.querySelector<HTMLDivElement>('#app')!
 app.innerHTML = `
   <header class="topbar">
-    <h1><span class="logo">哦</span> 哦语言 · 膜法 Playground</h1>
-    <p class="tagline">代码即膜，数据即膜。写两笔，点「运行(哦)」。</p>
+    <h1><span class="logo">蛤</span> 膜语言 · 膜法 Playground</h1>
+    <p class="tagline">代码即膜，数据即膜。写两笔，点「运行(蛤)」。</p>
     <div class="presets" id="presets"></div>
   </header>
   <main class="grid">
     <section class="pane editor-pane">
       <div class="pane-head">
         <span class="pane-title">编辑器</span>
-        <button id="run" class="run-btn">运行 (哦)</button>
+        <button id="run" class="run-btn">运行 (蛤)</button>
       </div>
       <div id="editor" class="editor"></div>
     </section>

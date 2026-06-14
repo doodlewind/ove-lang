@@ -1,4 +1,4 @@
-// 膜法预设片段：全部经 ./bin/ove.js -e 验证可跑。
+// 膜法预设片段：全部经 ./bin/mo.js -e 验证可跑。
 export interface Preset {
   label: string
   code: string

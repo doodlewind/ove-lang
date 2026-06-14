@@ -1,4 +1,4 @@
-// 哦语言命令行：REPL / 跑文件 / -e 求值。
+// 膜语言命令行：REPL / 跑文件 / -e 求值。
 import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { NIL, Prim, type Val } from './data.ts'
@@ -6,21 +6,21 @@ import { createInterpreter } from './node.ts'
 import { ReadError, readAll } from './reader.ts'
 import { write } from './printer.ts'
 
-const WELCOME = `哦语言 (ove-lang) v2.0 —— 膜法 Lisp REPL
+const WELCOME = `膜语言 (mo-lang) v2.0 —— 膜法 Lisp REPL
 图样图森破？在这里，代码即膜，括号要自己闭合。
 输入表达式开始谈笑风生，(退朝) 离开。`
 
-const HELP = `哦语言 (ove-lang) —— 一门面向真正粉丝的、能自举的现代膜法 Lisp
+const HELP = `膜语言 (mo-lang) —— 一门面向真正粉丝的、能自举的现代膜法 Lisp
 
 用法：
-  ove                 进入 REPL（膜法交互环境）
-  ove <文件.ove>      跑一个哦语言源文件
-  ove -e "<源码>"     直接求值一段源码并打印
-  ove --help          显示本帮助
+  mo                 进入 REPL（膜法交互环境）
+  mo <文件.mo>       跑一个膜语言源文件
+  mo -e "<源码>"     直接求值一段源码并打印
+  mo --help          显示本帮助
 
 例：
-  ove -e '(+ 苟 利 国家)'
-  ove examples/01-钦点斐波那契.ove`
+  mo -e '(+ 苟 利 国家)'
+  mo examples/01-钦点斐波那契.mo`
 
 function withQuit(interp: ReturnType<typeof createInterpreter>) {
   interp.global.define(
@@ -50,7 +50,7 @@ function repl(): void {
   console.log(WELCOME)
   const rl = createInterface({ input: process.stdin, output: process.stdout })
   let buffer = ''
-  const setPrompt = () => rl.setPrompt(buffer ? '...哦? ' : '膜> ')
+  const setPrompt = () => rl.setPrompt(buffer ? '...蛤? ' : '膜> ')
   setPrompt()
   rl.prompt()
 

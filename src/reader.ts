@@ -1,8 +1,8 @@
-// 阅读器：源码文本 → 哦语言数据（同像性的核心入口）。
+// 阅读器：源码文本 → 膜语言数据（同像性的核心入口）。
 //
 // 设计取舍（修掉 1.0 的 smell）：
-//   · 保留 “哦” = 一个右括号，且确定性地每个“哦”闭合一层（“哦哦” = “))”）。
-//   · 去掉 “哦。” 自动补全所有括号的魔法 —— 那是会算错层数的设计气味。
+//   · 保留 “蛤” = 一个右括号，且确定性地每个“蛤”闭合一层（“蛤蛤” = “))”）。
+//   · 去掉 “蛤。” 自动补全所有括号的魔法 —— 那是会算错层数的设计气味。
 //   · 逗号（中英文）视作空白（Clojure 风），读起来更顺。
 //   · 全角括号 （） 等同半角，方便中文输入法直接敲。
 
@@ -41,7 +41,7 @@ export class ReadError extends Error {
 }
 
 const OPENERS: Record<string, Tok['t']> = { '(': '(', '（': '(', '[': '[', '{': '{' }
-const CLOSERS: Record<string, Tok['t']> = { ')': ')', '）': ')', '哦': ')', ']': ']', '}': '}' }
+const CLOSERS: Record<string, Tok['t']> = { ')': ')', '）': ')', '蛤': ')', ']': ']', '}': '}' }
 
 function isSpace(c: string): boolean {
   return /\s/.test(c) || c === ',' || c === '，' || c === '、'
@@ -68,7 +68,7 @@ function tokenize(src: string): Tok[] {
       continue
     }
     if (c in CLOSERS) {
-      // “哦哦哦” 连写 = 多个右括号
+      // “蛤蛤蛤” 连写 = 多个右括号
       toks.push({ t: CLOSERS[c], pos: i } as Tok)
       i++
       continue

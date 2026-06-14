@@ -14,7 +14,7 @@ export default defineConfig({
   },
   server: {
     fs: {
-      // 允许读取仓库根的 src/（prelude.ove?raw、index.ts 等）
+      // 允许读取仓库根的 src/（prelude.mo?raw、index.ts 等）
       allow: [repoRoot],
     },
   },

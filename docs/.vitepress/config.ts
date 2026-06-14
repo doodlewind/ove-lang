@@ -2,14 +2,14 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: '哦语言 ove-lang',
+  title: '膜语言 mo-lang',
   description: '一门面向真正粉丝的、能自举的现代膜法 Lisp。闷声写大码。',
 
   themeConfig: {
     nav: [
       { text: '指南', link: '/guide/getting-started' },
       { text: '语言参考', link: '/guide/special-forms' },
-      { text: 'GitHub', link: 'https://github.com/doodlewind/ove-lang' },
+      { text: 'GitHub', link: 'https://github.com/doodlewind/mo-lang' },
     ],
 
     sidebar: {
@@ -39,7 +39,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/doodlewind/ove-lang' },
+      { icon: 'github', link: 'https://github.com/doodlewind/mo-lang' },
     ],
 
     footer: {

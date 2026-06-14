@@ -1,22 +1,22 @@
 {
-  "name": "ove-lang",
+  "name": "mo-lang",
   "version": "2.0.0",
-  "description": "哦语言 — 一门面向真正粉丝的、能自举的现代膜法 Lisp",
+  "description": "膜语言 — 一门面向真正粉丝的、能自举的现代膜法 Lisp",
   "type": "module",
   "license": "MIT",
   "author": "doodlewind",
-  "repository": "https://github.com/doodlewind/ove-lang",
+  "repository": "https://github.com/doodlewind/mo-lang",
   "keywords": [
     "lisp",
     "scheme",
     "language",
     "compiler",
     "self-hosting",
-    "ove",
-    "哦语言"
+    "mo",
+    "膜语言"
   ],
   "bin": {
-    "ove": "./bin/ove.js"
+    "mo": "./bin/mo.js"
   },
   "exports": {
     ".": "./src/index.ts"
@@ -25,8 +25,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "ove": "node --experimental-transform-types --disable-warning=ExperimentalWarning bin/ove.js",
-    "repl": "node --experimental-transform-types --disable-warning=ExperimentalWarning bin/ove.js",
+    "mo": "node --experimental-transform-types --disable-warning=ExperimentalWarning bin/mo.js",
+    "repl": "node --experimental-transform-types --disable-warning=ExperimentalWarning bin/mo.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "bootstrap": "node --experimental-transform-types --disable-warning=ExperimentalWarning selfhost/bootstrap.ts",

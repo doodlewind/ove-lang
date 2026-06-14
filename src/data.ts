@@ -1,4 +1,4 @@
-// 哦语言的值模型。
+// 膜语言的值模型。
 // 同像性：代码就是数据 —— 列表 (Pair/Nil)、符号 (Sym)、原子，读进来就是这些。
 
 import type { Env } from './env.ts'
@@ -90,14 +90,14 @@ export class Macro {
   constructor(public transformer: Closure) {}
 }
 
-/** 哦语言抛出的运行时错误（“翻车”）。 */
-export class OveError extends Error {
+/** 膜语言抛出的运行时错误（“翻车”）。 */
+export class MoError extends Error {
   constructor(
     message: string,
     public payload: Val = NIL,
   ) {
     super(message)
-    this.name = 'OveError'
+    this.name = 'MoError'
   }
 }
 
@@ -126,14 +126,14 @@ export function cons(a: Val, d: Val): Pair {
   return new Pair(a, d)
 }
 
-/** JS 数组 → 哦语言单链表。 */
+/** JS 数组 → 膜语言单链表。 */
 export function listFrom(items: Val[], tail: Val = NIL): Val {
   let l: Val = tail
   for (let i = items.length - 1; i >= 0; i--) l = new Pair(items[i], l)
   return l
 }
 
-/** 哦语言单链表 → JS 数组（要求是 proper list）。 */
+/** 膜语言单链表 → JS 数组（要求是 proper list）。 */
 export function listToArray(v: Val): Val[] {
   const out: Val[] = []
   let cur = v
@@ -141,7 +141,7 @@ export function listToArray(v: Val): Val[] {
     out.push(cur.car)
     cur = cur.cdr
   }
-  if (cur !== NIL) throw new OveError('要求是规整列表（proper list）')
+  if (cur !== NIL) throw new MoError('要求是规整列表（proper list）')
   return out
 }
 
@@ -168,5 +168,5 @@ export function dictKey(v: Val): string {
   if (v instanceof Sym) return '\'' + v.name
   if (typeof v === 'number') return '#' + v
   if (typeof v === 'boolean') return v ? '真' : '假'
-  throw new OveError('字典的键只能是关键字 / 字符串 / 符号 / 数字 / 布尔')
+  throw new MoError('字典的键只能是关键字 / 字符串 / 符号 / 数字 / 布尔')
 }

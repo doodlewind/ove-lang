@@ -11,7 +11,7 @@ import { createInterpreter } from '../src/node.ts'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '..')
 const R = readFileSync(resolve(ROOT, 'selfhost/runtime.js'), 'utf-8')
-const C = readFileSync(resolve(ROOT, 'selfhost/compiler.ove'), 'utf-8')
+const C = readFileSync(resolve(ROOT, 'selfhost/compiler.mo'), 'utf-8')
 const stageDir = resolve(ROOT, 'selfhost/.stage')
 
 let compileFn: Closure
@@ -24,7 +24,7 @@ beforeAll(() => {
   compileFn = interp.global.get('编译') as Closure
 })
 
-// 用 stage0（解释器里的编译器）把一段哦语言编译成 JS
+// 用 stage0（解释器里的编译器）把一段膜语言编译成 JS
 const compile = (src: string): string => apply(compileFn, [R, src] as Val[], interp) as string
 
 // 编译一段程序、写盘、import，返回它的 G（顶层 钦点 都在里面）
